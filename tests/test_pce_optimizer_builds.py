@@ -11,6 +11,10 @@ selection path that really executed.
 import numpy as np
 import pytest
 
+# qiskit is the optional `quantum` extra. A core-only install must skip this
+# module, not fail collection.
+pytest.importorskip("qiskit", reason="qiskit is the optional `quantum` extra")
+
 from quantum_memory_graph.pce_optimizer import optimize_subgraph_pce
 
 
