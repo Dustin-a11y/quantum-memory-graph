@@ -9,6 +9,8 @@ import pytest
 
 from quantum_memory_graph.pipeline import _anchor_top_relevance
 
+from conftest import requires_embedder, requires_quantum
+
 
 def test_anchor_keeps_the_top_candidate_when_optimiser_dropped_it():
     scores = np.array([0.9, 0.1, 0.2, 0.3, 0.4])
@@ -71,6 +73,7 @@ def test_out_of_range_optimiser_indices_are_ignored():
     assert sel == [1, 2]
 
 
+@requires_embedder
 def test_recall_exposes_the_selection_path_and_anchor():
     from quantum_memory_graph.graph import MemoryGraph
     from quantum_memory_graph import pipeline as P
@@ -86,6 +89,8 @@ def test_recall_exposes_the_selection_path_and_anchor():
     assert len(out["memories"]) <= 3
 
 
+@requires_embedder
+@requires_quantum
 def test_recall_returns_the_top_relevance_memory_even_if_the_optimiser_fails(monkeypatch):
     """A broken optimiser must not cost us the best candidate."""
     from quantum_memory_graph.graph import MemoryGraph
@@ -117,6 +122,8 @@ def test_recall_returns_the_top_relevance_memory_even_if_the_optimiser_fails(mon
     assert best.id in ids, "anchoring must keep the top-relevance memory"
 
 
+@requires_embedder
+@requires_quantum
 def test_anchor_zero_lets_the_adversarial_optimiser_through(monkeypatch):
     """Control: with anchoring off, the same optimiser does lose the best node."""
     from quantum_memory_graph.graph import MemoryGraph

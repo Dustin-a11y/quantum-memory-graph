@@ -16,6 +16,8 @@ from quantum_memory_graph.subgraph_optimizer import optimize_subgraph
 
 import pytest
 
+from conftest import requires_embedder
+
 # Add benchmarks to path
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'benchmarks'))
 
@@ -28,6 +30,7 @@ except ImportError:  # pragma: no cover - optional local benchmark module
     run_benchmark = None
 
 
+@requires_embedder
 def test_graph_construction():
     """Test that memories form a connected graph with proper edges."""
     print("=" * 60)
@@ -73,6 +76,7 @@ def g():
     return test_graph_construction()
 
 
+@requires_embedder
 def test_neighborhood_search(g):
     """Test that graph traversal finds related memories across hops."""
     print("=" * 60)
@@ -142,6 +146,7 @@ def test_subgraph_optimizer():
     print("  ✅ PASS\n")
 
 
+@requires_embedder
 def test_full_pipeline():
     """Test store → recall pipeline end-to-end."""
     print("=" * 60)

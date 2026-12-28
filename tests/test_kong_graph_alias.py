@@ -9,6 +9,8 @@ import pickle
 
 import pytest
 
+from conftest import requires_embedder
+
 
 def test_package_aliases_the_same_module():
     import importlib
@@ -63,6 +65,7 @@ def test_importing_the_alias_does_not_eagerly_import_optional_extras():
     assert "ok" in out.stdout
 
 
+@requires_embedder
 def test_object_created_through_the_alias_is_the_real_class():
     import importlib
 
@@ -77,6 +80,7 @@ def test_object_created_through_the_alias_is_the_real_class():
     assert len(g.memories) == 1
 
 
+@requires_embedder
 def test_a_pickle_naming_the_old_module_still_loads(tmp_path):
     """A pair written by the old name must keep loading after the rebrand."""
     from quantum_memory_graph.graph import MemoryGraph
